@@ -26,7 +26,7 @@ caracteristicas:
   - "Cerca de zona de entretenimiento"
   - "Cerca de centro de salud"
   - "Cerca de universidad o colegio"
-estado: "disponible"
+estado: "arrendada"
 destacada: false
 publicada: "2026-11-09"
 dataprop:
