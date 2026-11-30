@@ -10,7 +10,7 @@ comuna: "Santiago"
 sector: "Eleuterio Ramírez"
 precio:
   moneda: "CLP"
-  valor: 350000
+  valor: 330000
 superficie:
   util: 27
   total: 28
