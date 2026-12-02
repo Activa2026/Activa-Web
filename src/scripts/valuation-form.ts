@@ -115,9 +115,9 @@ export function initValuationForm(form: HTMLFormElement): void {
     const tipo = field('tipo').value;
     const opLabel = OPERATION_LABEL[field('operacion').value] ?? field('operacion').value;
     const nombre = field('nombre').value.trim();
-    // Venta: Fórmula Activa (marca). Arriendo y administración: valorización simple.
+    // Venta: Precio de Salida (marca; etapa 1 de Ruta Activa). Arriendo y administración: valorización simple.
     if (field('operacion').value === 'vender') {
-      return `Hola, soy ${nombre}. Quiero aplicar la Fórmula Activa a mi ${tipo} en ${comuna} para vender.`;
+      return `Hola, soy ${nombre}. Quiero mi Precio de Salida para vender mi ${tipo} en ${comuna}.`;
     }
     return `Hola, soy ${nombre}. Quiero una valorización de mi ${tipo} en ${comuna} para ${opLabel}.`;
   }

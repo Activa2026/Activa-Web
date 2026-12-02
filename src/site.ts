@@ -37,7 +37,7 @@ export const WHATSAPP_IG_URL = whatsappWithText('Hola, los vi en Instagram y qui
 export const LEADS_ENDPOINT = import.meta.env.PUBLIC_LEADS_ENDPOINT || '/api/lead.php';
 
 export const NAV = [
-  { href: '/sistema', label: 'Sistema Activa' },
+  { href: '/sistema', label: 'Ruta Activa' },
   { href: '/vender', label: 'Vender' },
   { href: '/arrendar', label: 'Arrendar' },
   { href: '/administracion', label: 'Administración' },

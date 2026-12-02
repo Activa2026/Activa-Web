@@ -67,6 +67,6 @@ En todos los casos, hay que mirarlo con calma: **nadie puede asegurar hoy si est
 
 ## Cómo te ayudamos
 
-En Activa Corredores trabajamos en La Florida, Macul, Peñalolén y La Reina. Si estás pensando en vender, **aplica la Fórmula Activa a tu propiedad**: ventas reales inscritas en el CBR, modelos de tasación del mercado y un corredor que conoce tu barrio. Recibes tres precios (competitivo, de mercado y aspiracional) y una estimación de lo que te quedaría líquido. La aplicamos nosotros, propiedad por propiedad.
+En Activa Corredores trabajamos en La Florida, Macul, Peñalolén y La Reina. Si estás pensando en vender, **pide tu Precio de Salida**: ventas reales inscritas en el CBR, modelos de tasación del mercado y un corredor que conoce tu barrio. Recibes tres precios (competitivo, de mercado y aspiracional) y una estimación de lo que te quedaría líquido. Lo preparamos nosotros, propiedad por propiedad.
 
 Si tienes dudas sobre cómo puede afectar esta propuesta a tu propiedad, escríbenos por WhatsApp y lo revisamos contigo.

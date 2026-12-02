@@ -73,7 +73,7 @@ const guias = defineCollection({
     resumen: z.string().max(200),
     fecha: z.coerce.date(),
     actualizada: z.coerce.date().optional(),
-    tema: z.enum(['Comunas', 'Mercado', 'Consejos', 'Sistema Activa']),
+    tema: z.enum(['Comunas', 'Mercado', 'Consejos', 'Ruta Activa']),
     comunas: z.array(z.enum(['La Florida', 'Macul', 'Peñalolén', 'La Reina'])).default([]),
     // Fuentes públicas citadas en el texto (nunca proveedores de datos)
     fuentes: z.array(z.object({ nombre: z.string(), url: z.url() })).default([]),

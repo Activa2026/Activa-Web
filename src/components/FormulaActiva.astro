@@ -1,10 +1,10 @@
 ---
-// Ecuación de la Fórmula Activa en formato "receta" (ingredientes, nunca fuentes ni pesos).
+// Ecuación del Precio de Salida en formato "receta" (ingredientes, nunca fuentes ni pesos).
 // Versión vertical: cada ingrediente en su línea, una regla dorada y el resultado.
 interface Props {
   /** "light" sobre arena/blanco, "dark" sobre azul o tinta. */
   tone?: 'light' | 'dark';
-  /** Muestra el nombre "Fórmula Activa" arriba de la ecuación. */
+  /** Muestra el nombre "Precio de Salida" arriba de la ecuación. */
   label?: boolean;
 }
 const { tone = 'light', label = true } = Astro.props;
@@ -18,9 +18,9 @@ const ingredientes = [
 
 <figure
   class:list={['formula', `formula--${tone}`]}
-  aria-label="Fórmula Activa: ventas reales inscritas en el CBR, más modelos de tasación del mercado, más un corredor que conoce tu barrio, da tus tres precios"
+  aria-label="Precio de Salida: ventas reales inscritas en el CBR, más modelos de tasación del mercado, más un corredor que conoce tu barrio, da tus tres precios"
 >
-  {label && <figcaption class="formula__label">Fórmula Activa</figcaption>}
+  {label && <figcaption class="formula__label">Precio de Salida</figcaption>}
   <ol class="formula__lista" aria-hidden="true">
     {
       ingredientes.map((ing, i) => (

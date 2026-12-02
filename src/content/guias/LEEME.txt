@@ -5,7 +5,7 @@ Cada guía es un archivo .md en esta carpeta. El nombre del archivo es la direcc
 
 Arriba, entre las líneas ---, van los datos:
   titulo, acento (segunda parte del título, en cursiva), resumen (máx. 200 letras), fecha,
-  tema (Comunas, Mercado, Consejos o Sistema Activa), comunas, cta (vender, arrendar o administrar),
+  tema (Comunas, Mercado, Consejos o Ruta Activa), comunas, cta (vender, arrendar o administrar),
   fuentes (nombre y enlace) y borrador.
 
 borrador: true  -> solo se ve en la vista previa del computador.

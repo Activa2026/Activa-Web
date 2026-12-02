@@ -31,15 +31,15 @@ const pillars = [
 
 const stages = [
   {
-    name: 'Fórmula Activa',
+    name: 'Precio de Salida',
     text: 'Cruzamos ventas reales inscritas en el CBR con modelos de tasación del mercado y te entregamos tres precios posibles.',
   },
   {
-    name: 'Preparación',
+    name: 'Puesta a punto',
     text: 'Fotografía, video y una descripción escrita para tu propiedad y tu barrio, no una plantilla.',
   },
   {
-    name: 'Difusión activa',
+    name: 'Salida al mercado',
     text: 'Publicación en los principales portales y campañas dirigidas al comprador o arrendatario que calza con tu propiedad.',
   },
   {
@@ -47,7 +47,7 @@ const stages = [
     text: 'Calificamos a cada interesado antes de agendar. Tú solo recibes visitas con intención real.',
   },
   {
-    name: 'Cierre y seguimiento',
+    name: 'Cierre y entrega',
     text: 'Negociación, contrato y firma. Si arriendas, podemos seguir a cargo con la administración.',
   },
 ];
@@ -69,7 +69,7 @@ const profiles = [
     tone: 1,
     title: 'Quiero vender',
     text: 'Necesitas el precio correcto y una venta que llegue a escritura sin sorpresas.',
-    cta: 'Valorizar para vender',
+    cta: 'Pedir mi Precio de Salida',
   },
   {
     href: '/arrendar',
@@ -142,7 +142,7 @@ const comunas = [
 
 <Base
   title="Corredora de propiedades en La Florida, Macul, Peñalolén y La Reina | Activa"
-  description="Corredora de propiedades en La Florida, Macul, Peñalolén y La Reina. Vendemos, arrendamos y administramos con el Sistema Activa. Tasación comercial gratis."
+  description="Corredora de propiedades en La Florida, Macul, Peñalolén y La Reina. Vendemos con Ruta Activa, arrendamos y administramos. Tasación comercial gratis: tu Precio de Salida."
   current="/"
 >
   <!-- Héroe con formulario -->
@@ -150,12 +150,12 @@ const comunas = [
     <div class="hero__text in">
       <Heading as="h1" size="display" text="Tu propiedad merece un plan," accent="no solo un aviso." />
       <p class="lead">
-        Vendemos, arrendamos y administramos propiedades en La Florida, Macul, Peñalolén y La Reina con el Sistema
-        Activa: precio respaldado por datos, difusión profesional y un responsable que te informa cada semana.
+        Vendemos, arrendamos y administramos propiedades en La Florida, Macul, Peñalolén y La Reina con Ruta Activa.
+        Primero el precio, con datos. Después, la ruta: difusión profesional y un responsable que te informa cada semana.
       </p>
       <div class="actions">
-        <a href="#valorizacion" class="btn btn--primary">Quiero valorizar mi propiedad</a>
-        <a href="#sistema" class="link">Cómo funciona el Sistema Activa</a>
+        <a href="#valorizacion" class="btn btn--primary">Quiero mi Precio de Salida</a>
+        <a href="#sistema" class="link">Cómo funciona Ruta Activa</a>
       </div>
       <p class="hero__aside">
         ¿Buscas dónde vivir? <a href={PROPERTIES_URL}>Revisa nuestras propiedades disponibles</a>
@@ -194,10 +194,10 @@ const comunas = [
     </div>
   </section>
 
-  <!-- Sistema Activa -->
+  <!-- Ruta Activa -->
   <section id="sistema" class="section--blue on-dark">
     <div class="wrap section--lg system">
-      <SectionHead eyebrow="01 / Sistema Activa" title="Un método," accent="no una apuesta." size="xl">
+      <SectionHead eyebrow="01 / Ruta Activa" title="Un método," accent="no una apuesta." size="xl">
         <p class="body-lg">
           Cinco etapas con un mismo responsable, desde el primer precio hasta la firma. Siempre sabes en qué etapa
           está tu propiedad y qué viene después.
@@ -215,33 +215,33 @@ const comunas = [
         }
       </ol>
       <div>
-        <a href="#valorizacion" class="btn btn--gold">Empezar por la Fórmula Activa</a>
+        <a href="#valorizacion" class="btn btn--gold">Empezar por tu Precio de Salida</a>
       </div>
     </div>
   </section>
 
-  <!-- Fórmula Activa -->
+  <!-- Precio de Salida -->
   <section class="wrap section--lg split valuation">
     <div class="split__text rv-l">
-      <p class="eyebrow">02 / Fórmula Activa</p>
+      <p class="eyebrow">02 / Precio de Salida</p>
       <Heading size="lg" text="Antes de publicar," accent="ya sabes cuánto vale." />
       <p class="body-lg">
-        La Fórmula Activa es nuestro método para que el precio no dependa de una opinión: combina ventas reales
+        Tu Precio de Salida no depende de una opinión: combina ventas reales
         inscritas en el Conservador de Bienes Raíces, modelos de tasación del mercado y el análisis de un corredor que
-        conoce tu barrio. La aplicamos nosotros, propiedad por propiedad. Recibes un informe con tres escenarios y lo
+        conoce tu barrio. Lo preparamos nosotros, propiedad por propiedad. Recibes un informe con tres escenarios y lo
         que te quedaría líquido en cada uno.
       </p>
       <FormulaActiva />
       <div>
-        <a href="#valorizacion" class="btn btn--primary">Aplicar la Fórmula Activa</a>
+        <a href="#valorizacion" class="btn btn--primary">Pedir mi Precio de Salida</a>
       </div>
     </div>
 
-    <figure class="report rv-r" aria-label="Ejemplo de informe Fórmula Activa">
+    <figure class="report rv-r" aria-label="Ejemplo de informe Precio de Salida">
       <SelloFormulaActiva size={112} class="report__sello" />
       <p class="report__tag">Ejemplo ilustrativo</p>
       <div class="report__head">
-        <p class="report__title">Informe Fórmula Activa</p>
+        <p class="report__title">Tu Precio de Salida</p>
         <p class="report__meta">Casa en La Florida, 120 m² construidos</p>
       </div>
       <div class="stack range">
@@ -405,8 +405,8 @@ const comunas = [
   <CtaBand
     title="Conversemos sobre"
     accent="tu propiedad."
-    text="Sin compromiso: te explicamos el Sistema Activa y aplicamos la Fórmula Activa a tu propiedad."
-    ctaLabel="Aplicar la Fórmula Activa"
+    text="Sin compromiso: te explicamos Ruta Activa y preparamos tu Precio de Salida."
+    ctaLabel="Pedir mi Precio de Salida"
     ctaHref="#valorizacion"
   />
 </Base>
@@ -633,7 +633,7 @@ const comunas = [
     }
   }
 
-  /* Fórmula Activa */
+  /* Precio de Salida */
   .valuation .split__text {
     flex-basis: 420px;
   }
