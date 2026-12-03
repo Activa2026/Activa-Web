@@ -222,6 +222,38 @@ const jsonLd = {
   .prosa :global(blockquote > * + *) {
     margin-top: 0.6em;
   }
+  /* Tablas: líneas suaves entre filas, sin bordes laterales */
+  .prosa :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .prosa :global(th),
+  .prosa :global(td) {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line, #e4dccd);
+  }
+  .prosa :global(thead th) {
+    font-weight: 600;
+    color: var(--ink);
+    border-bottom: 2px solid var(--line, #e4dccd);
+  }
+  .prosa :global(tbody td:first-child) {
+    color: var(--ink);
+  }
+  .prosa :global(tbody tr:last-child td) {
+    border-bottom: 0;
+  }
+  @media (max-width: 560px) {
+    .prosa :global(th),
+    .prosa :global(td) {
+      padding: 10px 8px;
+      font-size: 15px;
+    }
+  }
 
   .guia__ayuda {
     position: sticky;
