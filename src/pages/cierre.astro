@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Heading from '../components/Heading.astro';
+import Report from '../components/Report.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+// Hitos del cierre de una venta (etapa 5 de Ruta Activa).
+// "plazo" es una referencia, no un compromiso: cada operación tiene sus fechas en la promesa.
+const hitos = [
+  {
+    name: 'Oferta por escrito',
+    text: 'El comprador firma una carta oferta con el precio, la forma de pago y la preaprobación de su crédito. Te la presentamos con nuestra recomendación y tú decides: aceptar, rechazar o contraofertar.',
+    quien: 'Comprador, tú y Activa',
+    plazo: '1 a 3 días',
+  },
+  {
+    name: 'Certificados y promesa',
+    text: 'Con la oferta aceptada pedimos los certificados que vencen a los 30 días (dominio vigente, hipotecas y gravámenes, municipales, contribuciones y gastos comunes) y, al mismo tiempo, preparamos la promesa. Se firma en notaría con cada condición, su plazo y su consecuencia: estudio de títulos, aprobación del crédito, fecha de escritura y entrega.',
+    quien: 'Tú, el comprador, Activa y la notaría',
+    plazo: 'Hasta 7 días desde la oferta aceptada',
+  },
+  {
+    name: 'Estudio de títulos y crédito',
+    text: 'El abogado del comprador o del banco revisa los títulos y el banco tasa la propiedad. Respondemos cada observación y coordinamos con tu banco el alzamiento si tienes una hipoteca.',
+    quien: 'Banco, abogado y Activa',
+    plazo: '20 días; hasta 30 si hay reparos que subsanar',
+  },
+  {
+    name: 'Escritura',
+    text: 'Se firma la compraventa en notaría. El pago queda en custodia con instrucciones notariales: se libera cuando la propiedad se inscribe a nombre del comprador.',
+    quien: 'Tú, el comprador, el banco y la notaría',
+    plazo: '3 a 5 días después de aprobados los títulos',
+  },
+  {
+    name: 'Inscripción y pago',
+    text: 'La escritura se ingresa al Conservador de Bienes Raíces, que inscribe la propiedad a nombre del comprador. Con la inscripción lista, el notario o el banco liberan el pago a tu cuenta.',
+    quien: 'Conservador, notaría y banco',
+    plazo: 'Se ingresa 5 a 7 días después de la escritura; el Conservador tarda unos 14 días hábiles',
+  },
+  {
+    name: 'Entrega de llaves',
+    text: 'Firmamos un acta de entrega con el estado de la propiedad, las lecturas de los medidores y las cuentas al día. Así nadie discute después qué se entregó.',
+    quien: 'Tú, el comprador y Activa',
+    plazo: 'El día acordado',
+  },
+];
+
+const revisiones = [
+  { title: 'Ampliaciones sin recepción', text: 'Revisamos el permiso de edificación y la recepción final. Si falta, lo sabes antes de tener un comprador esperando.' },
+  { title: 'Herencias sin cerrar', text: 'Si la propiedad viene de una herencia, confirmamos que la posesión efectiva esté inscrita.' },
+  { title: 'Firma del cónyuge', text: 'Según tu régimen matrimonial, preparamos a tiempo la autorización de tu cónyuge.' },
+  { title: 'Hipotecas y deudas', text: 'Identificamos la hipoteca vigente, las contribuciones y los gastos comunes pendientes para que no aparezcan en la escritura.' },
+];
+---
+
+<Base
+  title="Cómo cerramos una venta: de la oferta a la entrega | Activa Corredores"
+  description="Los seis hitos del cierre de una venta con Activa: oferta, certificados y promesa, estudio de títulos, escritura, inscripción y entrega, con plazos y responsables."
+  current="/vender"
+>
+  <PageHero
+    eyebrow="Ruta Activa · Etapa 5: Cierre y entrega"
+    title="De la oferta aceptada"
+    accent="a la entrega de llaves."
+    lead="Cerrar una venta toma entre dos y tres meses desde la oferta. Te mostramos cada hito, quién participa y cuánto demora, para que siempre sepas en qué está tu venta y qué viene después."
+  >
+    <a href="/contacto?op=vender" class="btn btn--primary">Pedir mi Precio de Salida</a>
+    <a href="/sistema" class="link">Ver Ruta Activa completa</a>
+  </PageHero>
+
+  <section class="wrap hitos" aria-label="Los seis hitos del cierre">
+    <ol class="hitos__list">
+      {
+        hitos.map((h, i) => (
+          <li class="hito rv">
+            <div class="hito__head">
+              <span class="hito__num" aria-hidden="true">{i + 1}</span>
+              <h2 class="title hito__name"><span class="sr-only">Hito {i + 1}: </span>{h.name}</h2>
+            </div>
+            <p class="hito__text">{h.text}</p>
+            <dl class="hito__meta">
+              <div>
+                <dt>Quién participa</dt>
+                <dd>{h.quien}</dd>
+              </div>
+              <div>
+                <dt>Plazo de referencia</dt>
+                <dd>{h.plazo}</dd>
+              </div>
+            </dl>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section--white">
+    <div class="wrap section stack gap-48">
+      <SectionHead eyebrow="Antes de publicar" title="Lo que puede frenar una venta," accent="lo revisamos al inicio." />
+      <div class="features">
+        {
+          revisiones.map((r) => (
+            <div class="features__item rv">
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section split">
+    <div class="split__text rv-l">
+      <p class="eyebrow">Seguimiento</p>
+      <Heading size="md" text="Cada semana," accent="sabes en qué hito vas." />
+      <p class="body-lg body-17">
+        Mientras dura el cierre te enviamos por WhatsApp un resumen del avance: en qué hito está tu venta, qué falta, quién
+        lo tiene a cargo y para cuándo. Sin tener que preguntar.
+      </p>
+    </div>
+    <Report
+      label="Ejemplo de resumen del cierre"
+      title="Avance del cierre"
+      meta="Departamento en La Florida"
+      stats={[
+        { label: 'Hito', value: '2 de 6' },
+        { label: 'Pendientes', value: '2' },
+        { label: 'Días a la escritura', value: '12' },
+      ]}
+      noteLabel="Esta semana:"
+      note="El banco aprobó la tasación. El abogado pidió una copia del reglamento de copropiedad, que enviamos el jueves. Falta la carta de alzamiento de tu banco."
+    />
+  </section>
+
+  <section class="section--white">
+    <div class="wrap section stack gap-48">
+      <SectionHead eyebrow="Preguntas frecuentes" title="Dudas sobre" accent="el cierre." />
+      <Faq
+        items={[
+          { q: '¿Cuánto demora el cierre de una venta?', a: 'Entre dos y tres meses desde que aceptas la oferta hasta que recibes el pago. Lo que más influye es el estudio de títulos y el crédito del comprador (20 a 30 días) y la inscripción en el Conservador de Bienes Raíces (unos 14 días hábiles).' },
+          { q: '¿Cuándo recibo el dinero de la venta?', a: 'Cuando la propiedad queda inscrita a nombre del comprador. Hasta entonces, el pago queda en custodia con instrucciones notariales, lo que protege a ambas partes.' },
+          { q: '¿Por qué no piden todos los certificados al principio?', a: 'Porque los bancos y abogados exigen certificados con menos de 30 días. Al publicar revisamos los documentos que no vencen y, con la oferta aceptada, pedimos los que sí vencen. Así no pagas dos veces por lo mismo.' },
+          { q: '¿Qué pasa si el banco rechaza el crédito del comprador?', a: 'La promesa define qué ocurre en ese caso, con plazos y consecuencias. Por eso pedimos la preaprobación del crédito junto con la oferta, antes de firmar.' },
+          { q: '¿Puedo vender si mi propiedad tiene una hipoteca?', a: 'Sí. Parte del precio paga la deuda y coordinamos con tu banco el alzamiento de la hipoteca como parte de la escritura.' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Una venta ordenada"
+    accent="empieza por el precio."
+    text="Pide tu Precio de Salida, sin costo, y conoce cuánto vale hoy tu propiedad."
+    ctaLabel="Pedir mi Precio de Salida"
+    ctaHref="/contacto?op=vender"
+  />
+</Base>
+
+<style>
+  .hitos {
+    padding-bottom: 96px;
+  }
+  .hitos__list {
+    list-style: none;
+    padding: 0;
+  }
+  .hito {
+    display: flex;
+    gap: 20px 48px;
+    flex-wrap: wrap;
+    padding-block: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .hito__head {
+    flex: 0 1 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hito__num {
+    font-family: var(--font-serif);
+    font-size: 56px;
+    line-height: 1;
+    color: var(--gold-deep);
+  }
+  .hito__name {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .hito__text {
+    flex: 1 1 360px;
+    font-size: 17px;
+    color: var(--text-2);
+  }
+  .hito__meta {
+    flex: 0 1 260px;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px;
+    background: var(--white);
+    border-left: 3px solid var(--olive);
+    border-radius: 0 8px 8px 0;
+  }
+  .hito__meta dt {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--olive-ink);
+  }
+  .hito__meta dd {
+    margin: 2px 0 0;
+  }
+  .body-17 {
+    font-size: 17px;
+  }
+  @media (max-width: 640px) {
+    .hitos {
+      padding-bottom: 64px;
+    }
+    .hito {
+      padding-block: 32px;
+    }
+    .hito__num {
+      font-size: 44px;
+    }
+    .hito__name {
+      font-size: 24px;
+    }
+    .hito__meta {
+      flex-basis: 100%;
+    }
+  }
+</style>
