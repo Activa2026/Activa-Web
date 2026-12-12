@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../site';
+// Política de privacidad del sitio. Describe solo lo que el sitio hace hoy: formulario, WhatsApp,
+// Cloudflare Web Analytics (sin cookies) y el Pixel de Meta. Revisar si se agregan herramientas.
+---
+
+<Base
+  title="Política de privacidad | Activa Corredores"
+  description="Qué datos recibe Activa Corredores a través de su sitio web, para qué los usa y cómo puedes pedir que los corrijamos o eliminemos."
+  current="/privacidad"
+>
+  <PageHero
+    eyebrow="Privacidad"
+    title="Tus datos,"
+    accent="con transparencia."
+    lead="Qué datos recibimos a través de este sitio, para qué los usamos y cómo puedes pedir que los corrijamos o eliminemos."
+  />
+
+  <section class="wrap section legal">
+    <p class="legal__fecha">Última actualización: 11 de diciembre de 2026</p>
+
+    <h2>Quién es responsable</h2>
+    <p>
+      {SITE.legalName}, corredora de propiedades con base en Santiago de Chile. Para cualquier consulta sobre tus
+      datos escríbenos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+    </p>
+
+    <h2>Qué datos recibimos</h2>
+    <ul>
+      <li>
+        <strong>Formulario de contacto:</strong> nombre, número de WhatsApp, correo (opcional), comuna, tipo de propiedad
+        y si quieres vender, arrendar o administrar. También registramos desde qué página y qué anuncio llegaste
+        (parámetros de campaña de la dirección web).
+      </li>
+      <li>
+        <strong>WhatsApp:</strong> los mensajes que nos envías. El formulario abre WhatsApp con tu solicitud ya escrita;
+        tú decides si la envías.
+      </li>
+      <li>
+        <strong>Medición del sitio:</strong> usamos Cloudflare Web Analytics, que cuenta visitas sin cookies, y el
+        Pixel de Meta (ver más abajo).
+      </li>
+    </ul>
+
+    <h2>Para qué los usamos</h2>
+    <ul>
+      <li>Responder tu solicitud y preparar tu Precio de Salida o la propuesta que nos pidas.</li>
+      <li>Hacer seguimiento de tu caso mientras trabajemos contigo.</li>
+      <li>Saber qué anuncios y páginas funcionan, para invertir mejor en publicidad.</li>
+    </ul>
+    <p>No vendemos ni cedemos tus datos a terceros para que te ofrezcan sus productos.</p>
+
+    <h2>Pixel de Meta</h2>
+    <p>
+      Este sitio usa el Pixel de Meta (Facebook e Instagram). El Pixel registra que visitaste el sitio, que abriste
+      WhatsApp desde un botón o que enviaste el formulario, y Meta puede usar cookies para asociarlo a tu cuenta.
+      Con eso medimos el resultado de nuestros anuncios y podemos mostrar anuncios a personas que ya visitaron el
+      sitio. No enviamos a Meta tu nombre, teléfono ni correo.
+    </p>
+    <p>
+      Puedes limitar estos anuncios en la configuración de anuncios de tu cuenta de Facebook o Instagram, o bloquear
+      las cookies de terceros en tu navegador.
+    </p>
+
+    <h2>Cuánto tiempo los guardamos</h2>
+    <p>
+      Mientras sean necesarios para atender tu solicitud y la relación que tengamos contigo. Si no seguimos
+      trabajando juntos, puedes pedirnos que los eliminemos en cualquier momento.
+    </p>
+
+    <h2>Tus derechos</h2>
+    <p>
+      Puedes pedirnos acceder a tus datos, corregirlos, eliminarlos u oponerte a que los usemos, conforme a la
+      legislación chilena de protección de datos personales. Escríbenos a
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a> y te respondemos a la brevedad.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .legal {
+    max-width: 72ch;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .legal h2 {
+    margin-top: 24px;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--blue, #0f456b);
+  }
+  .legal ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 1.2em;
+  }
+  .legal__fecha {
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+</style>

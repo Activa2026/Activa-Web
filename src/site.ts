@@ -10,6 +10,8 @@ export const SITE = {
   instagram: 'activa_corredores',
   hours: 'Lunes a sábado, de 9:00 a 19:00 hrs.',
   comunas: ['La Florida', 'Macul', 'Peñalolén', 'La Reina'],
+  // Pixel de Meta: conjunto de datos "Activa Corredores_2026" (Administrador de eventos)
+  metaPixelId: '1195922356025615',
 } as const;
 
 export const WHATSAPP_URL = `https://wa.me/${SITE.whatsappNumber}`;

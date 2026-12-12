@@ -61,3 +61,8 @@ mostrar un bloque de color de la paleta con el texto del marcador. Optimizar a W
 - Accesibilidad: contraste AA, foco visible, etiquetas en formularios, textos alternativos.
 - SEO local: títulos y descripciones por página, datos estructurados RealEstateAgent, sitemap, Open Graph.
 - Rendimiento: Lighthouse 90+ en móvil.
+
+## Pixel de Meta (11 dic 2026)
+- Conjunto de datos "Activa Corredores_2026", ID 1195922356025615 (`SITE.metaPixelId` en src/site.ts). Se carga solo en producción (Base.astro).
+- Eventos: PageView en todas las páginas; Contact al pulsar un enlace a wa.me (salvo el botón del formulario); Lead al enviar el formulario (scripts/valuation-form.ts, con operación y comuna; nunca nombre, teléfono ni correo).
+- La política de privacidad (/privacidad) describe el Pixel: actualizarla si se agrega otra herramienta de medición.
