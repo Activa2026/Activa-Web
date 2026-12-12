@@ -1,0 +1,18 @@
+{
+  "actualizado": "2026-12-12T03:06:43.095Z",
+  "arriendos": [
+    {
+      "id": "departamento-santiago-eleuterio-ramirez",
+      "url": "https://activacorredores.cl/propiedades/departamento-santiago-eleuterio-ramirez",
+      "titulo": "Departamento de 1 dormitorio en Santiago",
+      "tipo": "departamento",
+      "comuna": "Santiago",
+      "sector": "Eleuterio Ramírez",
+      "precio": {
+        "moneda": "CLP",
+        "valor": 330000
+      },
+      "gastosComunes": null
+    }
+  ]
+}
