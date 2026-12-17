@@ -37,6 +37,8 @@ Firefox. Respetar `prefers-reduced-motion` (sin animación).
 - **Marca (decisión de Andrés, 1-2 dic 2026; reemplaza a "Sistema Activa" y "Fórmula Activa"):** Ruta Activa es el método de venta en 5 etapas (Precio de Salida, Puesta a punto, Salida al mercado, Filtro y visitas, Cierre y entrega). Precio de Salida es la etapa 1, gratis (antes "Valorización 360°" y luego "Fórmula Activa"): base en ventas reales inscritas en el CBR, "complementadas con modelos de tasación del mercado"; entrega 3 precios (competitivo, mercado, aspiracional) y líquido estimado. Lema: "Primero el precio. Después, la ruta." Los componentes FormulaActiva.astro y SelloFormulaActiva.astro conservan su nombre de archivo, pero muestran "Precio de Salida". Plataforma de marca y manual: `04_Marketing/Campañas_Digitales/01_Estrategia/2026-12_marca/` y https://claude.ai/artifact/SkjE2cGwHjiRqZMiPxb9km. No volver a usar los nombres antiguos.
   NO publicar en el sitio los nombres de las fuentes de tasación ni los pesos de cada fuente (decisión del 22 oct 2026).
 - Comisión de venta: 2% + IVA sobre el precio de venta (cambio de Andrés, 17-12-2026; antes "sin IVA").
+  Regla: en el sitio todas las tarifas se publican "+ IVA" (venta, arriendo y administración); si se cobra o no el
+  IVA se decide caso a caso y no se menciona en el sitio.
 - Orden de venta exclusiva por 120 días.
 - Comisión de arriendo: 50% de un mes de arriendo + IVA.
 - Administración: 8% + IVA sobre el arriendo mensual. Cerca de 60 propiedades administradas.
