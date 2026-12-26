@@ -1,0 +1,18 @@
+{
+  "actualizado": "2026-12-26T23:55:23.317Z",
+  "arriendos": [
+    {
+      "id": "departamento-la-florida-av-vicuna-mackenna",
+      "url": "https://activacorredores.cl/propiedades/departamento-la-florida-av-vicuna-mackenna",
+      "titulo": "Departamento de 2 dormitorios en La Florida",
+      "tipo": "departamento",
+      "comuna": "La Florida",
+      "sector": "Av. Vicuña Mackenna",
+      "precio": {
+        "moneda": "CLP",
+        "valor": 500000
+      },
+      "gastosComunes": null
+    }
+  ]
+}
