@@ -1,0 +1,91 @@
+{
+  "data": {
+    "codigo": "Departamento La Florida · Av. Vicuña Mackenna",
+    "titulo": "Departamento de 2 dormitorios en La Florida",
+    "operacion": "arriendo",
+    "tipo": "departamento",
+    "comuna": "La Florida",
+    "sector": "Av. Vicuña Mackenna",
+    "precio": {
+      "moneda": "CLP",
+      "valor": 500000
+    },
+    "superficie": {
+      "util": 49,
+      "total": 51
+    },
+    "dormitorios": 2,
+    "banos": 2,
+    "caracteristicas": [
+      "Cocina equipada",
+      "Quincho",
+      "Gimnasio",
+      "Piscina",
+      "Admite mascotas",
+      "Lavandería",
+      "Sala de eventos",
+      "Conserjeria/Seguridad privada",
+      "Cámaras de seguridad",
+      "Citófono",
+      "Portón eléctrico",
+      "Cerca de parque",
+      "Cerca de transporte público",
+      "Cerca de zona comercial",
+      "Cerca de zona de entretenimiento",
+      "Cerca de centro de salud",
+      "Cerca de universidad o colegio"
+    ],
+    "estado": "disponible",
+    "destacada": false,
+    "publicada": "2026-12-26",
+    "dataprop": {
+      "id": "1798323833",
+      "url": "https://app.dataprop.cl/propiedades/1798323833-arriendo-departamento-2hab-2ba-la-florida"
+    },
+    "descripcion": "Hay ubicaciones que simplifican la vida diaria, y esta es una de ellas. En plena avenida Vicuña Mackenna, a pasos de la estación Mirador de la Línea 5, se arrienda este departamento a estrenar en uno de los puntos mejor conectados de La Florida.\n\nEl entorno resuelve casi todo sin necesidad de usar el auto. Hay un supermercado a pocos pasos, Cenco Florida se alcanza caminando y Mallplaza Vespucio está a una estación de metro. También quedan cerca el Hospital de La Florida, la Clínica Dávila Vespucio y la Clínica Bupa.\n\nEl departamento está en el piso 14 y aprovecha muy bien sus 51 m² útiles gracias a su distribución tipo mariposa. Los dos dormitorios se ubican a cada lado del living comedor, lo que da privacidad a una familia, a quienes comparten arriendo o a quienes trabajan desde casa. Cuenta con dos baños, estacionamiento y bodega.\n\nEl living comedor recibe luz natural por un ventanal de piso a cielo que conecta con la terraza, con vista abierta hacia la ciudad. El piso de tono madera y los muros claros facilitan cualquier estilo de decoración.\n\nLa cocina, integrada al área común, viene equipada con horno empotrado, encimera y campana. Sus muebles en blanco y grafito logran un ambiente contemporáneo y con buen espacio de guardado. El baño sigue la misma línea, con revestimiento en tonos neutros, espejo amplio y mueble vanitorio.\n\nEl edificio suma espacios para cada momento del día. La piscina y el quincho en la azotea invitan a disfrutar el tiempo libre, mientras que el cowork permite trabajar o estudiar sin salir de casa. Hay también gimnasio, salón con cocina equipada para recibir visitas, lavandería, estación para bicicletas y una zona de lavado de mascotas.\n\nEs un departamento nuevo, bien distribuido y listo para habitar, pensado para quienes valoran llegar rápido a todas partes y disfrutar al volver a casa."
+  },
+  "fotos": [
+    "./01.jpg",
+    "./02.jpg",
+    "./03.jpg",
+    "./04.jpg",
+    "./05.jpg",
+    "./06.jpg",
+    "./07.jpg",
+    "./08.jpg",
+    "./09.jpg",
+    "./10.jpg",
+    "./11.jpg",
+    "./12.jpg",
+    "./13.jpg",
+    "./14.jpg",
+    "./15.jpg",
+    "./16.jpg",
+    "./17.jpg",
+    "./18.jpg",
+    "./19.jpg",
+    "./20.jpg"
+  ],
+  "fotosOrigen": [
+    "https://cdn.dataprop.cl/slppyle7qg2evafmds6w1od2wjwd",
+    "https://cdn.dataprop.cl/30h81xfn8afc477zxraxvfvdgaue",
+    "https://cdn.dataprop.cl/3ruuh3jufn15dkn3egv6nz7pwuz5",
+    "https://cdn.dataprop.cl/eu6z48wcw763wrpvfil1yb2vpjys",
+    "https://cdn.dataprop.cl/othbw67jgbvam0wvftyc1hvax20t",
+    "https://cdn.dataprop.cl/rl5pvn6a9ns198csvuuunhoh01rr",
+    "https://cdn.dataprop.cl/h4r1mrxamn6qltjli4vjpjz04yv6",
+    "https://cdn.dataprop.cl/beo7rlr11kxyr22292v6mzaak5tb",
+    "https://cdn.dataprop.cl/d1lsuukwglsmk2cpiaydzvzo86x5",
+    "https://cdn.dataprop.cl/z38ipvxrllntjgaovok11lpmm0jw",
+    "https://cdn.dataprop.cl/sbrx4k5iyklqc9pfihrecbgrrth9",
+    "https://cdn.dataprop.cl/yu9kmh7dggwi244c0iptti75z6ue",
+    "https://cdn.dataprop.cl/8gu2gkaztdf5mip0ltm8iwtpd9pq",
+    "https://cdn.dataprop.cl/cuhmfzmfa5dcex98t8cewiy4ada8",
+    "https://cdn.dataprop.cl/mr2evh2m28zr7otkeq7jlg9ox18v",
+    "https://cdn.dataprop.cl/8tl6ntynyaao8bkstxjpu4c5917y",
+    "https://cdn.dataprop.cl/mzgmdsiqd3de7ddm5ih06s6g4l1w",
+    "https://cdn.dataprop.cl/kf9zcg4mm3m40m294gixseyzy85o",
+    "https://cdn.dataprop.cl/w2toue7tfs27rm4zwwxg155m8kma",
+    "https://cdn.dataprop.cl/a6nm7kjkdnxfxg4p5grb2ztds8w1"
+  ]
+}
