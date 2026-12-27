@@ -79,7 +79,7 @@ export function initValuationForm(form: HTMLFormElement): void {
     first?.focus({ preventScroll: false });
   }
 
-  function setError(input: HTMLInputElement, message: string | null): boolean {
+  function setError(input: HTMLInputElement | HTMLSelectElement, message: string | null): boolean {
     const err = form.querySelector<HTMLElement>(`#${input.id}-err`);
     input.setAttribute('aria-invalid', message ? 'true' : 'false');
     if (err) {
@@ -87,6 +87,23 @@ export function initValuationForm(form: HTMLFormElement): void {
       err.hidden = !message;
     }
     return !message;
+  }
+
+  const esVenta = () => field('operacion').value === 'vender';
+  const ventaBox = form.querySelector<HTMLElement>('[data-solo-venta]')!;
+  const syncVenta = () => (ventaBox.hidden = !esVenta());
+  field('operacion').addEventListener('change', syncVenta);
+
+  /** Paso 1: calle o sector y valor estimado, solo para quienes quieren vender. */
+  function validateProperty(): boolean {
+    if (!esVenta()) return true;
+    const sector = field('sector');
+    const valor = field('valor');
+    const okSector = setError(sector, sector.value.trim().length >= 3 ? null : 'Escribe la calle o el sector.');
+    const okValor = setError(valor, valor.value ? null : 'Elige un rango o "No estoy seguro".');
+    if (!okSector) sector.focus();
+    else if (!okValor) valor.focus();
+    return okSector && okValor;
   }
 
   function validate(): boolean {
@@ -117,7 +134,9 @@ export function initValuationForm(form: HTMLFormElement): void {
     const nombre = field('nombre').value.trim();
     // Venta: Precio de Salida (marca; etapa 1 de Ruta Activa). Arriendo y administración: valorización simple.
     if (field('operacion').value === 'vender') {
-      return `Hola, soy ${nombre}. Quiero mi Precio de Salida para vender mi ${tipo} en ${comuna}.`;
+      const valor = (field('valor') as HTMLSelectElement).selectedOptions[0].text;
+      const sector = field('sector').value.trim();
+      return `Hola, soy ${nombre}. Quiero mi Precio de Salida para vender mi ${tipo} en ${comuna}. Calle o sector: ${sector}. Valor estimado: ${valor}.`;
     }
     return `Hola, soy ${nombre}. Quiero una valorización de mi ${tipo} en ${comuna} para ${opLabel}.`;
   }
@@ -126,17 +145,22 @@ export function initValuationForm(form: HTMLFormElement): void {
   form.addEventListener('input', (e) => {
     const input = e.target as HTMLInputElement;
     if (input.getAttribute('aria-invalid') === 'true') {
+      if (input.name === 'sector' && input.value.trim().length >= 3) setError(input, null);
+      if (input.name === 'valor' && input.value) setError(input, null);
       if (input.name === 'nombre' && input.value.trim().length >= 2) setError(input, null);
       if (input.name === 'whatsapp' && normalizeChileanMobile(input.value)) setError(input, null);
       if (input.name === 'email' && (!input.value.trim() || input.checkValidity())) setError(input, null);
     }
   });
 
-  form.querySelector('[data-next]')!.addEventListener('click', () => show('2'));
+  form.querySelector('[data-next]')!.addEventListener('click', () => {
+    if (validateProperty()) show('2');
+  });
   form.querySelector('[data-back]')!.addEventListener('click', () => show('1'));
   form.querySelectorAll('[data-reset]').forEach((btn) =>
     btn.addEventListener('click', () => {
       form.reset();
+      syncVenta();
       show('1');
     }),
   );
@@ -148,6 +172,7 @@ export function initValuationForm(form: HTMLFormElement): void {
       comuna: field('comuna').value,
       tipo: field('tipo').value,
       operacion: field('operacion').value,
+      ...(esVenta() ? { sector: field('sector').value.trim(), valor: field('valor').value } : {}),
       nombre: field('nombre').value.trim(),
       whatsapp: normalizeChileanMobile(field('whatsapp').value),
       email: field('email').value.trim() || null,
@@ -174,7 +199,7 @@ export function initValuationForm(form: HTMLFormElement): void {
 
     // Paso 1 con Enter: avanzar en vez de enviar
     if (form.querySelector<HTMLElement>('[data-step="2"]')!.hidden) {
-      show('2');
+      if (validateProperty()) show('2');
       return;
     }
     if (!validate()) return;
@@ -191,8 +216,10 @@ export function initValuationForm(form: HTMLFormElement): void {
     registrar();
     // Pixel de Meta (solo existe en el sitio publicado): un lead real, con la operación elegida
     const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
-    // "Otra comuna" llega igual por WhatsApp, pero no cuenta como Lead: si contara, Meta buscaría más gente de fuera.
-    if (field('comuna').value !== 'Otra comuna') {
+    // "Otra comuna" y las ventas de menos de 2.000 UF llegan igual por WhatsApp, pero no cuentan como Lead:
+    // si contaran, Meta buscaría más personas parecidas.
+    const bajoPiso = esVenta() && field('valor').value === 'menos-2000';
+    if (field('comuna').value !== 'Otra comuna' && !bajoPiso) {
       fbq?.('track', 'Lead', { content_category: field('operacion').value, content_name: field('comuna').value });
     }
     show('3');
@@ -204,5 +231,6 @@ export function initValuationForm(form: HTMLFormElement): void {
     else window.location.href = waUrl;
   });
 
+  syncVenta();
   show('1', false);
 }

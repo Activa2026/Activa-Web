@@ -57,6 +57,33 @@ const { variant = 'card' } = Astro.props;
         </select>
       </div>
     </div>
+    <!-- Solo para vender: el script la oculta con las otras operaciones -->
+    <div class="vform__venta" data-solo-venta>
+      <div class="field">
+        <label for="vf-sector">¿En qué calle o sector está?</label>
+        <input
+          id="vf-sector"
+          name="sector"
+          type="text"
+          autocomplete="off"
+          maxlength="80"
+          aria-describedby="vf-sector-err"
+        />
+        <p class="field__error" id="vf-sector-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="vf-valor">¿En cuánto estimas su valor?</label>
+        <select id="vf-valor" name="valor" aria-describedby="vf-valor-err">
+          <option value="">Elige una opción</option>
+          <option value="menos-2000">Menos de 2.000 UF</option>
+          <option value="2000-3000">2.000 a 3.000 UF</option>
+          <option value="3000-6000">3.000 a 6.000 UF</option>
+          <option value="mas-6000">Más de 6.000 UF</option>
+          <option value="no-seguro">No estoy seguro</option>
+        </select>
+        <p class="field__error" id="vf-valor-err" hidden></p>
+      </div>
+    </div>
     <button type="button" class="btn btn--primary vform__submit" data-next>Continuar</button>
   </fieldset>
 
@@ -140,6 +167,14 @@ const { variant = 'card' } = Astro.props;
   }
   .vform__title {
     font-size: 24px;
+  }
+  .vform__venta {
+    display: flex;
+    flex-direction: column;
+    gap: inherit;
+  }
+  .vform__venta[hidden] {
+    display: none;
   }
   .vform__bars {
     display: flex;
@@ -229,7 +264,8 @@ const { variant = 'card' } = Astro.props;
   .field select {
     padding-inline: 10px;
   }
-  .field input[aria-invalid='true'] {
+  .field input[aria-invalid='true'],
+  .field select[aria-invalid='true'] {
     border-color: #a8322d;
     box-shadow: 0 0 0 1px #a8322d;
   }

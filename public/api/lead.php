@@ -16,6 +16,13 @@ const ALLOWED_ORIGINS = ['https://activacorredores.cl', 'https://www.activacorre
 const COMUNAS = ['La Florida', 'Macul', 'Peñalolén', 'La Reina', 'Otra comuna'];
 const TIPOS = ['casa' => 'Casa', 'departamento' => 'Departamento'];
 const OPERACIONES = ['vender' => 'Vender', 'arrendar' => 'Arrendar', 'administrar' => 'Administración'];
+const VALORES = [
+    'menos-2000' => 'Menos de 2.000 UF',
+    '2000-3000' => '2.000 a 3.000 UF',
+    '3000-6000' => '3.000 a 6.000 UF',
+    'mas-6000' => 'Más de 6.000 UF',
+    'no-seguro' => 'No está seguro',
+];
 const MAX_BODY_BYTES = 4096;
 const RATE_PER_IP_HOUR = 5;
 const RATE_GLOBAL_DAY = 60;
@@ -134,6 +141,11 @@ $whatsapp = (string) ($in['whatsapp'] ?? '');
 $email = clean_line((string) ($in['email'] ?? ''), 120);
 $origen = clean_line((string) ($in['origen'] ?? ''), 60);
 
+// Solo para vender. No son obligatorios aquí: una página guardada en caché puede no enviarlos.
+$esVenta = $operacion === 'vender';
+$sector = $esVenta && is_string($in['sector'] ?? null) ? clean_line($in['sector'], 80) : '';
+$valor = $esVenta && is_string($in['valor'] ?? null) ? (VALORES[$in['valor']] ?? '') : '';
+
 $errors = [];
 if (!in_array($comuna, COMUNAS, true)) $errors[] = 'comuna';
 if (!array_key_exists($tipo, TIPOS)) $errors[] = 'tipo';
@@ -170,16 +182,16 @@ $saved = false;
 if ($fh = @fopen($csv, 'a')) {
     flock($fh, LOCK_EX);
     if ($isNew) {
-        fputcsv($fh, ['fecha', 'operacion', 'tipo', 'comuna', 'nombre', 'whatsapp', 'email', 'origen', 'utm'], ',', '"', '');
+        fputcsv($fh, ['fecha', 'operacion', 'tipo', 'comuna', 'nombre', 'whatsapp', 'email', 'origen', 'utm', 'sector', 'valor'], ',', '"', '');
     }
-    $saved = fputcsv($fh, [$fecha, $operacion, $tipo, $comuna, $nombre, $whatsapp, $email, $origen, http_build_query($utm)], ',', '"', '') !== false;
+    $saved = fputcsv($fh, [$fecha, $operacion, $tipo, $comuna, $nombre, $whatsapp, $email, $origen, http_build_query($utm), $sector, $valor], ',', '"', '') !== false;
     flock($fh, LOCK_UN);
     fclose($fh);
 }
 
 $subject = "Nuevo lead: {$opLabel} {$tipoLabel} en {$comuna} – {$nombre}";
 $lines = [
-    "Nueva solicitud de valorización (Fórmula Activa) desde el sitio web.",
+    "Nueva solicitud desde el sitio web.",
     '',
     "Operación: {$opLabel}",
     "Propiedad: {$tipoLabel} en {$comuna}",
@@ -191,6 +203,12 @@ $lines = [
     "Fecha:     {$fecha}",
     'Página:    ' . ($origen !== '' ? $origen : '-'),
 ];
+if ($esVenta) {
+    array_splice($lines, 4, 0, [
+        'Sector:    ' . ($sector !== '' ? $sector : '(no indicó)'),
+        'Valor:     ' . ($valor !== '' ? $valor : '(no indicó)'),
+    ]);
+}
 foreach ($utm as $k => $v) {
     $lines[] = str_pad($k . ':', 11) . $v;
 }

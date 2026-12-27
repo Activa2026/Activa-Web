@@ -57,6 +57,9 @@ jobs:
           key: astro-assets-${{ hashFiles('src/content/propiedades/**/*.jpg', 'src/assets/**') }}
           restore-keys: astro-assets-
 
+      # Un error de sintaxis aquí dejaría el formulario sin registrar leads
+      - run: php -l public/api/lead.php
+
       - run: npx astro check
 
       - run: npm run build
