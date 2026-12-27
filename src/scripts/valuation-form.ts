@@ -191,7 +191,10 @@ export function initValuationForm(form: HTMLFormElement): void {
     registrar();
     // Pixel de Meta (solo existe en el sitio publicado): un lead real, con la operación elegida
     const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
-    fbq?.('track', 'Lead', { content_category: field('operacion').value, content_name: field('comuna').value });
+    // "Otra comuna" llega igual por WhatsApp, pero no cuenta como Lead: si contara, Meta buscaría más gente de fuera.
+    if (field('comuna').value !== 'Otra comuna') {
+      fbq?.('track', 'Lead', { content_category: field('operacion').value, content_name: field('comuna').value });
+    }
     show('3');
     // Se abre en el mismo gesto del clic para que el navegador no lo bloquee.
     // En el celular abre la app de WhatsApp; en computador, WhatsApp Web o la app de escritorio.
