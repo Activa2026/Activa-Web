@@ -29,12 +29,13 @@ caracteristicas:
   - "Cerca de zona de entretenimiento"
   - "Cerca de centro de salud"
   - "Cerca de universidad o colegio"
-estado: "disponible"
+estado: "vendida"
 destacada: false
 publicada: "2026-06-26"
 dataprop:
   id: "1782489201"
   url: "https://app.dataprop.cl/propiedades/1782489201-venta-casa-3hab-2ba-la-reina"
+  retirada: "2026-12-28"
 fotos:
   - "./01.jpg"
   - "./02.jpg"

@@ -33,12 +33,13 @@ caracteristicas:
   - "Cerca de zona de entretenimiento"
   - "Cerca de centro de salud"
   - "Cerca de universidad o colegio"
-estado: "disponible"
+estado: "arrendada"
 destacada: false
 publicada: "2026-12-26"
 dataprop:
   id: "1798323833"
   url: "https://app.dataprop.cl/propiedades/1798323833-arriendo-departamento-2hab-2ba-la-florida"
+  retirada: "2026-12-28"
 fotos:
   - "./01.jpg"
   - "./02.jpg"

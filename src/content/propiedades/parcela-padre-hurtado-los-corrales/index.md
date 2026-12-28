@@ -17,12 +17,13 @@ caracteristicas:
   - "Cerca de transporte público"
   - "Cerca de zona comercial"
   - "Cerca de centro de salud"
-estado: "disponible"
+estado: "vendida"
 destacada: false
 publicada: "2026-08-10"
 dataprop:
   id: "1786392069"
   url: "https://app.dataprop.cl/propiedades/1786392069-venta-parcela-7000mts-padre-hurtado"
+  retirada: "2026-12-28"
 fotos:
   - "./01.jpg"
   - "./02.jpg"

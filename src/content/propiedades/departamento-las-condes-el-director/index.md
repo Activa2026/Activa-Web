@@ -35,12 +35,13 @@ caracteristicas:
   - "Cerca de zona de entretenimiento"
   - "Cerca de centro de salud"
   - "Cerca de universidad o colegio"
-estado: "disponible"
+estado: "vendida"
 destacada: false
 publicada: "2026-09-02"
 dataprop:
   id: "1788367434"
   url: "https://app.dataprop.cl/propiedades/1788367434-venta-departamento-2hab-2ba-las-condes"
+  retirada: "2026-12-28"
 fotos:
   - "./01.jpg"
   - "./02.jpg"
