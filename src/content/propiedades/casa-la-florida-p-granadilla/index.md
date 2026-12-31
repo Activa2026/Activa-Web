@@ -30,13 +30,12 @@ caracteristicas:
   - "Cerca de zona de entretenimiento"
   - "Cerca de centro de salud"
   - "Cerca de universidad o colegio"
-estado: "vendida"
+estado: "disponible"
 destacada: false
 publicada: "2026-06-04"
 dataprop:
   id: "1780617279"
   url: "https://app.dataprop.cl/propiedades/1780617279-venta-casa-4hab-3ba-la-florida"
-  retirada: "2026-12-28"
 fotos:
   - "./01.jpg"
   - "./02.jpg"

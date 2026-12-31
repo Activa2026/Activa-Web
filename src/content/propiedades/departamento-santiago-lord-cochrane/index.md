@@ -33,13 +33,12 @@ caracteristicas:
   - "Cerca de zona de entretenimiento"
   - "Cerca de centro de salud"
   - "Cerca de universidad o colegio"
-estado: "vendida"
+estado: "disponible"
 destacada: false
 publicada: "2026-09-29"
 dataprop:
   id: "1790712391"
   url: "https://app.dataprop.cl/propiedades/1790712391-venta-departamento-2hab-2ba-santiago"
-  retirada: "2026-12-28"
 fotos:
   - "./01.jpg"
   - "./02.jpg"
