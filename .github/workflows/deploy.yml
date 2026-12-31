@@ -10,6 +10,11 @@ on:
     # Todos los días a las 10:00 UTC (6:00 o 7:00 en Chile)
     - cron: '0 10 * * *'
   workflow_dispatch:
+    inputs:
+      permitir_cierres:
+        description: 'Cerrar todas las propiedades que falten en Dataprop, aunque sean varias'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,6 +40,8 @@ jobs:
         if: github.event_name != 'push'
         id: importar
         continue-on-error: true
+        env:
+          PERMITIR_CIERRES: ${{ inputs.permitir_cierres && '1' || '' }}
         run: node tools/importar-dataprop.mjs
 
       - name: Guardar cambios de propiedades
@@ -74,3 +81,12 @@ jobs:
           publish_dir: ./dist
           force_orphan: true
           commit_message: "Publicación ${{ github.sha }}"
+
+      # El sitio ya quedó publicado: el flujo termina en rojo solo para que GitHub avise por correo
+      - name: Avisar si falló o quedó en duda la importación
+        if: steps.importar.outcome == 'failure' || steps.importar.outputs.alerta != ''
+        env:
+          ALERTA: ${{ steps.importar.outputs.alerta || 'No se pudo importar desde Dataprop. Revisa el paso "Importar propiedades desde Dataprop".' }}
+        run: |
+          echo "::error::$ALERTA"
+          exit 1

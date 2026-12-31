@@ -14,13 +14,12 @@ superficie:
   terreno: 5007
 caracteristicas:
   - "Cerca de transporte público"
-estado: "vendida"
+estado: "disponible"
 destacada: false
 publicada: "2025-11-22"
 dataprop:
   id: "1763776293"
   url: "https://app.dataprop.cl/propiedades/1763776293-venta-parcela-5007mts-valdivia"
-  retirada: "2026-12-28"
 fotos:
   - "./01.jpg"
   - "./02.jpg"

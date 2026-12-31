@@ -10,6 +10,11 @@ GitHub › Actions › "Compilar y publicar" › *Run workflow*.
 - Propiedad nueva o modificada en Dataprop → se crea o actualiza aquí.
 - Propiedad que desaparece de Dataprop → queda publicada con el cartel **Vendida** o **Arrendada**.
   Para sacarla del sitio, borra su carpeta.
+- Si desaparecen **más de 2 de golpe**, se asume que Dataprop entregó un listado incompleto: no se cierra ninguna y el
+  flujo de GitHub termina en rojo para avisar (el sitio se publica igual). Si los cierres son reales, usa *Run workflow*
+  con la casilla "Cerrar todas las propiedades que falten".
+- Para mantener una propiedad que no está en la tienda, fija su estado en `tools/dataprop-ajustes.json` con
+  `"estadoSiFalta": "disponible"` (o `"reservada"`, etc.). Si vuelve a aparecer en la tienda, manda Dataprop.
 - Se muestra la calle **sin número** y la comuna; la referencia es legible, p. ej. "Casa La Reina · Francisco de Villagra".
 - Párrafos que parecen notas internas ("A verificar con…") se omiten y se avisa en el registro.
 - **No edites a mano** las carpetas importadas (tienen un archivo `.dataprop.json`): se sobrescriben.

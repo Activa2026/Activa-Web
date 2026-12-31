@@ -5,10 +5,13 @@
 //
 // - Propiedades nuevas o modificadas en Dataprop: se crean o actualizan.
 // - Propiedades que ya no aparecen en Dataprop: quedan publicadas como vendidas o arrendadas.
+// - Si faltan más de MAX_CIERRES de golpe, se asume un listado incompleto: no se cierra ninguna y se avisa
+//   (en GitHub, el flujo termina en rojo). Si los cierres son reales: PERMITIR_CIERRES=1 node tools/importar-dataprop.mjs
 // - Correcciones manuales: tools/dataprop-ajustes.json (por id de Dataprop), se aplican en cada importación.
+//   "estadoSiFalta" fija el estado de una propiedad mientras no aparezca en la tienda; si vuelve, manda Dataprop.
 // - Las fichas creadas a mano (sin bloque `dataprop`) nunca se tocan.
 
-import { mkdir, readdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { appendFile, mkdir, readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -19,6 +22,7 @@ const DESTINO = 'src/content/propiedades';
 const AJUSTES = 'tools/dataprop-ajustes.json';
 const SIDECAR = '.dataprop.json';
 const MAX_FOTOS = 20;
+const MAX_CIERRES = 2;
 const ANCHO_FOTO = 1600;
 const HEADERS = { 'User-Agent': 'ActivaCorredores-sitio/1.0 (+https://activacorredores.cl)' };
 
@@ -347,7 +351,8 @@ function transformar(item, f, ajuste = {}) {
     dataprop: { id: item.id, url: `${BASE}${item.href}` },
     descripcion: parrafos.join('\n\n'),
   };
-  return { ...data, ...ajuste };
+  const { estadoSiFalta, ...campos } = ajuste;
+  return { ...data, ...campos };
 }
 
 // ---------- Escritura ----------
@@ -473,14 +478,33 @@ async function main() {
     await guardar(carpeta, data, fotosInfo);
   }
 
-  // Las que ya no están en Dataprop quedan como vendidas o arrendadas
+  // Las que ya no están en Dataprop: estado fijado a mano, o vendidas/arrendadas
+  const cerrada = (estado) => estado === 'vendida' || estado === 'arrendada';
+  const porCerrar = [];
   for (const [id, { carpeta, side }] of previas) {
     if (vistos.has(id)) continue;
     const data = side.data;
-    if (data.estado !== 'vendida' && data.estado !== 'arrendada') {
+    const guardarFicha = () => guardar(carpeta, data, { fotos: side.fotos, fotosOrigen: side.fotosOrigen });
+    const fijo = ajustes[id]?.estadoSiFalta;
+    if (fijo) {
+      if (data.estado !== fijo) {
+        data.estado = fijo;
+        if (!cerrada(fijo)) delete data.dataprop.retirada;
+        await guardarFicha();
+      }
+    } else if (!cerrada(data.estado)) {
+      porCerrar.push({ data, guardarFicha });
+    }
+  }
+  if (porCerrar.length > MAX_CIERRES && process.env.PERMITIR_CIERRES !== '1') {
+    const detalle = `Dataprop entregó un listado posiblemente incompleto: faltan ${porCerrar.length} propiedades de golpe. No se cerró ninguna: ${porCerrar.map((p) => p.data.codigo).join('; ')}`;
+    aviso(detalle);
+    if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `alerta=${detalle}\n`);
+  } else {
+    for (const { data, guardarFicha } of porCerrar) {
       data.estado = data.operacion === 'arriendo' ? 'arrendada' : 'vendida';
       data.dataprop.retirada = new Date().toISOString().slice(0, 10);
-      await guardar(carpeta, data, { fotos: side.fotos, fotosOrigen: side.fotosOrigen });
+      await guardarFicha();
       resumen.retiradas.push(`${data.codigo} → ${data.estado}`);
     }
   }

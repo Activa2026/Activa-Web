@@ -30,13 +30,12 @@ caracteristicas:
   - "Cerca de zona de entretenimiento"
   - "Cerca de centro de salud"
   - "Cerca de universidad o colegio"
-estado: "vendida"
+estado: "reservada"
 destacada: false
 publicada: "2026-06-03"
 dataprop:
   id: "1780503842"
   url: "https://app.dataprop.cl/propiedades/1780503842-venta-departamento-2hab-1ba-la-cisterna"
-  retirada: "2026-12-28"
 fotos:
   - "./01.jpg"
   - "./02.jpg"
