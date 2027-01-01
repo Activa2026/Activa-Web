@@ -18,7 +18,7 @@ dormitorios: 1
 banos: 1
 estacionamientos: 1
 bodegas: 1
-antiguedad: 17
+antiguedad: 18
 orientacion: "Oriente"
 caracteristicas:
   - "Cocina equipada"

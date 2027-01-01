@@ -16,7 +16,7 @@ superficie:
   total: 52
 dormitorios: 2
 banos: 2
-antiguedad: 15
+antiguedad: 16
 orientacion: "Poniente"
 caracteristicas:
   - "Living/sala de estar"

@@ -14,7 +14,7 @@ superficie:
   util: 55
 dormitorios: 2
 banos: 1
-antiguedad: 43
+antiguedad: 44
 orientacion: "Norponiente"
 caracteristicas:
   - "Cocina cerrada"

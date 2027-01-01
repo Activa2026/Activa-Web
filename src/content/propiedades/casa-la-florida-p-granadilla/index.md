@@ -17,7 +17,7 @@ dormitorios: 4
 banos: 3
 estacionamientos: 1
 bodegas: 0
-antiguedad: 36
+antiguedad: 37
 orientacion: "Nororiente"
 caracteristicas:
   - "Comedor de diario"

@@ -15,7 +15,7 @@ superficie:
   util: 83
 dormitorios: 3
 banos: 2
-antiguedad: 45
+antiguedad: 46
 orientacion: "Oriente"
 caracteristicas:
   - "Living/sala de estar"

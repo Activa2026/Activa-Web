@@ -18,7 +18,7 @@ dormitorios: 3
 banos: 3
 estacionamientos: 2
 bodegas: 0
-antiguedad: 50
+antiguedad: 51
 orientacion: "Suroriente"
 caracteristicas:
   - "Living/Comedor independiente"

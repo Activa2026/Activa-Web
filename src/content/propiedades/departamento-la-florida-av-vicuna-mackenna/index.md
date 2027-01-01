@@ -15,8 +15,13 @@ superficie:
   total: 51
 dormitorios: 2
 banos: 2
+estacionamientos: 1
+bodegas: 1
+antiguedad: 1
+orientacion: "Poniente"
 caracteristicas:
   - "Cocina equipada"
+  - "Cocina office"
   - "Quincho"
   - "Gimnasio"
   - "Piscina"

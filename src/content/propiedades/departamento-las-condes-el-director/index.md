@@ -18,7 +18,7 @@ dormitorios: 2
 banos: 2
 estacionamientos: 1
 bodegas: 1
-antiguedad: 24
+antiguedad: 25
 orientacion: "Norte"
 caracteristicas:
   - "Living/sala de estar"
